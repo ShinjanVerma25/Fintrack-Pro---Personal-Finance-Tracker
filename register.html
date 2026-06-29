@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | FinTrack Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="theme-box">
+        <button id="themeBtn">🌙</button>
+    </div>
+    <div class="login-container">
+        <div class="login-box">
+            <h1>Create Account</h1>
+            <p class="welcome-text">Register here to start tracking your finances.</p>
+            <form id="registerForm">
+                <div class="input-box">
+                    <label>Full Name</label>
+                    <input type="text" id="name" placeholder="Enter your name">
+                </div>
+                <div class="input-box">
+                    <label>Email</label>
+                    <input type="email" id="email" placeholder="Enter your email">
+                </div>
+                <div class="input-box">
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="Create a password">
+                </div>
+                <div class="input-box">
+                    <label>Confirm Password</label>
+                    <input type="password" id="confirmPassword" placeholder="Please Confirm password">
+                </div>
+                <p id="message"></p>
+                <button type="submit" class="login-btn">Register</button>
+            </form>
+            <p class="bottom-text">Already have an account?
+                <a href="index.html">Login</a>
+            </p>
+        </div>
+    </div>
+    <script src="register.js"></script>
+</body>
+</html>

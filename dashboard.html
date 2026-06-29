@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | FinTrack Pro</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <!--NAVBAR-->
+    <nav class="navbar">
+      <div class="logo">
+        <h2>FinTrack Pro</h2>
+      </div>
+      <div class="menu">
+        <button id="homeBtn">Dashboard</button>
+        <button id="settingBtn">Settings</button>
+        <button id="themeBtn">🌙</button>
+        <button id="logoutBtn">Logout</button>
+      </div>
+    </nav>
+
+    <!--DASHBOARD-->
+    <section id="dashboardPage">
+      <h2 id="userName">Hello User 👋</h2>
+      <!--Summary Cards-->
+      <div class="card-container">
+        <div class="card">
+          <h3>Current Balance</h3>
+          <h2 id="balance">₹0</h2>
+        </div>
+        <div class="card income-card">
+          <h3>Total Income</h3>
+          <h2 id="income">₹0</h2>
+        </div>
+        <div class="card expense-card">
+          <h3>Total Expense</h3>
+          <h2 id="expense">₹0</h2>
+        </div>
+        <div class="card">
+          <h3>Total Transactions</h3>
+          <h2 id="total">0</h2>
+        </div>
+      </div>
+
+      <!--Buttons-->
+      <div class="top-buttons">
+        <button id="addTransactionBtn">+ Add Transaction</button>
+        <button id="exportBtn">Export CSV</button>
+        <button id="clearAllBtn">Clear All</button>
+      </div>
+
+      <!--Chart-->
+      <div class="chart-box">
+        <canvas id="financeChart"></canvas>
+      </div>
+
+      <!--Filter-->
+      <div class="filter-box">
+        <button id="allBtn">All</button>
+        <button id="incomeBtn">Income</button>
+        <button id="expenseBtn">Expense</button>
+      </div>
+
+      <!--Search & Sort-->
+      <div class="tool-box">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search transaction..."
+        />
+        <select id="sortAmount">
+          <option value="">Sort Amount</option>
+          <option value="low">Low to High</option>
+          <option value="high">High to Low</option>
+        </select>
+
+        <select id="sortDate">
+          <option value="">Sort Date</option>
+          <option value="new">Newest</option>
+          <option value="old">Oldest</option>
+        </select>
+        <button id="resetFilterBtn">Reset</button>
+      </div>
+
+      <!--Transaction Table-->
+      <div class="table-box">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Description</th>
+              <th>Category</th>
+              <th>Type</th>
+              <th>Amount</th>
+              <th>Delete</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+
+      <!--Recent Transactions-->
+      <div class="report-card">
+        <h3>Recent Transactions</h3>
+        <div id="recentTransactions"></div>
+      </div>
+
+      <!--Monthly Report-->
+      <div class="report-card">
+        <h3>Monthly Report</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th>Income</th>
+              <th>Expense</th>
+              <th>Balance</th>
+            </tr>
+          </thead>
+          <tbody id="reportBody"></tbody>
+        </table>
+      </div>
+
+      <!--Expense Summary-->
+      <div class="report-card">
+        <h3>Expense Category Summary</h3>
+        <div id="categorySummary"></div>
+      </div>
+    </section>
+
+    <!--SETTINGS-->
+    <section id="settingsPage" style="display: none">
+      <div class="settings-card">
+        <h2>Settings</h2>
+        <label>Name</label>
+        <input type="text" id="profileName" placeholder="Enter your name" />
+        <label>Currency</label>
+
+        <select id="currency">
+          <option value="₹">INR (₹)</option>
+          <option value="$">USD ($)</option>
+          <option value="€">EUR (€)</option>
+          <option value="£">GBP (£)</option>
+        </select>
+
+        <div class="settings-buttons">
+          <button id="saveProfile">Save Profile</button>
+          <button id="resetData">Reset All Data</button>
+        </div>
+      </div>
+    </section>
+
+    <!--ADD TRANSACTION MODAL-->
+    <div class="modal" id="transactionModal">
+      <div class="modal-box">
+        <h2>Add Transaction</h2>
+        <form id="transactionForm">
+          <label>Type</label>
+
+          <select id="type">
+            <option value="">Select Type</option>
+            <option value="Income">Income</option>
+            <option value="Expense">Expense</option>
+          </select>
+
+          <label>Description</label>
+          <input type="text" id="description" placeholder="Enter description" />
+          <label>Category</label>
+
+          <select id="category">
+            <option value="Salary">Salary</option>
+            <option value="Food">Food</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Bills">Bills</option>
+            <option value="Travel">Travel</option>
+            <option value="Entertainment">Entertainment</option>
+            <option value="Other">Other</option>
+          </select>
+
+          <label>Amount</label>
+          <input type="number" id="amount" placeholder="Enter amount" />
+          <label>Date</label>
+          <input type="date" id="date" />
+          <p id="formMessage"></p>
+          <div class="modal-buttons">
+            <button type="submit">Save</button>
+            <button type="button" id="closeModal">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <script src="theme.js"></script>
+    <script src="dashboard.js"></script>
+  </body>
+</html>
